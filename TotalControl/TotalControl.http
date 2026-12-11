@@ -1,0 +1,6 @@
+@TotalControl_HostAddress = http://localhost:5065
+
+GET {{TotalControl_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
