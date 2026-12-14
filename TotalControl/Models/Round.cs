@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace TotalControl.Models
 {
@@ -8,8 +8,6 @@ namespace TotalControl.Models
         public long Id { get; set; }
 
         public long ConductedBy { get; set; }
-
-        public DateTime StartedAt { get; set; }
 
         public DateTime? CompletedAt { get; set; }
 

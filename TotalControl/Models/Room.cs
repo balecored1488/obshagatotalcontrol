@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace TotalControl.Models
 {
@@ -8,8 +8,5 @@ namespace TotalControl.Models
         public int RoomNumberId { get; set; }
 
         public int Capacity { get; set; }
-
-        public ICollection<Students> Students { get; set; }
-            = new List<Students>();
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace TotalControl.Models
 {
@@ -14,7 +14,6 @@ namespace TotalControl.Models
         [Key]
         public long Id { get; set; }
         public string ExternalStudentId { get; set; } = null!;
-        public int RoomNumberId { get; set; }
         public long? UserId { get; set; }
         public string? Email { get; set; }
         public string FullName { get; set; } = null!;
@@ -22,7 +21,6 @@ namespace TotalControl.Models
         public StudentStatus Status { get; set; }
         public DateTime? SyncedAt { get; set; }
 
-        public Room Room { get; set; } = null!;
         public Users? User { get; set; }
 
         public ICollection<Accommodation> Accommodations { get; set; }
