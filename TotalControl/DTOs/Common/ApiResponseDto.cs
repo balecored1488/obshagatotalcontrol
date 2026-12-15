@@ -1,30 +1,6 @@
 namespace TotalControl.DTOs.Common
 {
     /// <summary>
-    /// Универсальная обёртка ответа API.
-    /// </summary>
-    /// <typeparam name="T">Тип полезной нагрузки.</typeparam>
-    public class ApiResponseDto<T>
-    {
-        /// <summary>Признак успешного выполнения операции.</summary>
-        /// <example>true</example>
-        public bool Success { get; set; }
-
-        /// <summary>Сообщение для клиента.</summary>
-        /// <example>Операция выполнена успешно.</example>
-        public string? Message { get; set; }
-
-        /// <summary>Данные ответа.</summary>
-        public T? Data { get; set; }
-
-        public static ApiResponseDto<T> Ok(T data, string? message = null) =>
-            new() { Success = true, Message = message, Data = data };
-
-        public static ApiResponseDto<T> Fail(string message) =>
-            new() { Success = false, Message = message };
-    }
-
-    /// <summary>
     /// Ответ с постраничной выборкой.
     /// </summary>
     /// <typeparam name="T">Тип элемента страницы.</typeparam>

@@ -14,6 +14,8 @@ namespace TotalControl.Services
     {
         Task<PagedResponseDto<StudentListItemDto>> GetStudentsAsync(StudentQueryDto query, CancellationToken cancellationToken = default);
 
+        Task<IReadOnlyList<StudentListItemDto>> GetResidentsAsync(CancellationToken cancellationToken = default);
+
         Task<StudentDetailsDto> GetByIdAsync(long id, CancellationToken cancellationToken = default);
 
         Task<PagedResponseDto<StudentAttendanceDto>> GetAttendanceAsync(long studentId, StudentAttendanceQueryDto query, CancellationToken cancellationToken = default);
@@ -107,6 +109,36 @@ namespace TotalControl.Services
                 .ToListAsync(cancellationToken);
 
             return PagedResponseDto<StudentListItemDto>.Create(items, totalCount, query.Page, query.PageSize);
+        }
+
+        public async Task<IReadOnlyList<StudentListItemDto>> GetResidentsAsync(CancellationToken cancellationToken = default)
+        {
+            var placements = AccommodationQueries.CurrentPlacements(_context);
+
+            // Проживающие — все студенты, у которых есть текущее размещение.
+            return await _context.Students
+                .AsNoTracking()
+                .Join(
+                    placements,
+                    s => s.Id,
+                    p => p.StudentId,
+                    (s, p) => new { Student = s, Placement = p })
+                .OrderBy(x => x.Placement.RoomInId)
+                .ThenBy(x => x.Student.FullName)
+                .ThenBy(x => x.Student.Id)
+                .Select(x => new StudentListItemDto
+                {
+                    Id = x.Student.Id,
+                    ExternalStudentId = x.Student.ExternalStudentId,
+                    FullName = x.Student.FullName,
+                    GroupName = x.Student.GroupName,
+                    Email = x.Student.Email,
+                    Status = x.Student.Status.ToString(),
+                    CurrentRoomNumberId = x.Placement.RoomInId,
+                    CurrentRoomCheckDate = x.Placement.CheckDate,
+                    SyncedAt = x.Student.SyncedAt
+                })
+                .ToListAsync(cancellationToken);
         }
 
         public async Task<StudentDetailsDto> GetByIdAsync(long id, CancellationToken cancellationToken = default)

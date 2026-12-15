@@ -72,6 +72,10 @@ namespace TotalControl.Infrastructure.Audit
 
         public const string AccommodationCreated = "ACCOMMODATION_CREATED";
 
+        public const string RoomCreated = "ROOM_CREATED";
+        public const string RoomUpdated = "ROOM_UPDATED";
+        public const string RoomDeleted = "ROOM_DELETED";
+
         public const string ReprimandIssued = "REPRIMAND_ISSUED";
         public const string ReprimandCancelled = "REPRIMAND_CANCELLED";
 

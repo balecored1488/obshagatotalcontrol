@@ -48,6 +48,24 @@ namespace TotalControl.Controllers
             return Ok(result);
         }
 
+        /// <summary>Список студентов, проживающих в общежитии в данный момент.</summary>
+        /// <remarks>
+        /// Возвращает всех студентов с действующим размещением, без фильтров и пагинации.
+        /// Номер комнаты берётся из последней записи переселения: внешний API сведений о комнатах не содержит.
+        /// Студенты без размещения в ответ не попадают.
+        /// </remarks>
+        /// <response code="200">Все проживающие студенты.</response>
+        /// <response code="401">Требуется авторизация.</response>
+        [HttpGet("residents")]
+        [ProducesResponseType(typeof(IReadOnlyList<StudentListItemDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ErrorResponseDto), StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<IReadOnlyList<StudentListItemDto>>> GetResidents(
+            CancellationToken cancellationToken)
+        {
+            var result = await _studentService.GetResidentsAsync(cancellationToken);
+            return Ok(result);
+        }
+
         /// <summary>Информация о студенте.</summary>
         /// <param name="id">Идентификатор студента.</param>
         /// <response code="200">Сведения о студенте.</response>

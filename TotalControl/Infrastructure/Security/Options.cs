@@ -18,14 +18,29 @@ namespace TotalControl.Infrastructure.Security
         public const string SectionName = "ExternalStudentApi";
 
         public string BaseUrl { get; set; } = string.Empty;
-        public string StudentsPath { get; set; } = "api/Applications";
-        public string EnrolledStatus { get; set; } = "Enrolled";
+
+        /// <summary>Путь получения JWT: POST с email и паролем.</summary>
+        public string AuthPath { get; set; } = "api/Auth/token";
+
+        /// <summary>Путь справочника зачисленных студентов.</summary>
+        public string StudentsPath { get; set; } = "api/Students";
+
+        /// <summary>Учётная запись интеграции во внешней системе.</summary>
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+
+        /// <summary>Заданный вручную токен: используется, если учётные данные не указаны.</summary>
         public string BearerToken { get; set; } = string.Empty;
+
         public int TimeoutSeconds { get; set; } = 30;
-        public int PageSize { get; set; } = 100;
-        public int MaxPages { get; set; } = 200;
+
+        /// <summary>Токен обновляется за это время до истечения срока.</summary>
+        public int TokenRefreshSecondsBeforeExpiry { get; set; } = 120;
 
         public bool IsConfigured => !string.IsNullOrWhiteSpace(BaseUrl);
+
+        public bool HasCredentials =>
+            !string.IsNullOrWhiteSpace(Email) && !string.IsNullOrWhiteSpace(Password);
     }
 
     /// <summary>Настройки отправки уведомлений.</summary>

@@ -72,10 +72,18 @@ namespace TotalControl
             var apiOptions = configuration.GetSection(ExternalStudentApiOptions.SectionName)
                 .Get<ExternalStudentApiOptions>() ?? new ExternalStudentApiOptions();
 
+            builder.Services.AddSingleton<IExternalStudentTokenProvider, ExternalStudentTokenProvider>();
+
             builder.Services.AddHttpClient<IExternalStudentApiClient, ExternalStudentApiClient>(client =>
                 {
                     client.Timeout = TimeSpan.FromSeconds(Math.Max(1, apiOptions.TimeoutSeconds));
                     client.DefaultRequestHeaders.Accept.Clear();
+                })
+                .SetHandlerLifetime(TimeSpan.FromMinutes(5));
+
+            builder.Services.AddHttpClient(ExternalStudentTokenProvider.HttpClientName, client =>
+                {
+                    client.Timeout = TimeSpan.FromSeconds(Math.Max(1, apiOptions.TimeoutSeconds));
                 })
                 .SetHandlerLifetime(TimeSpan.FromMinutes(5));
 
@@ -228,6 +236,7 @@ namespace TotalControl
                 options.CustomSchemaIds(ShortSchemaId);
                 options.SchemaFilter<TotalControl.Infrastructure.Swagger.SwaggerExamplesSchemaFilter>();
                 options.DocumentFilter<SwaggerDocumentFilters>();
+                options.OperationFilter<QueryParameterExamplesFilter>();
                 options.OperationFilter<SwaggerDocumentFilters>();
             });
 

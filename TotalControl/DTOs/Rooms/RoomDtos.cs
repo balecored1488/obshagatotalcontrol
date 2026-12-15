@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using TotalControl.DTOs.Common;
 
 namespace TotalControl.DTOs.Rooms
@@ -98,5 +99,31 @@ namespace TotalControl.DTOs.Rooms
     /// <summary>Параметры фильтрации списка проживающих в комнате.</summary>
     public class RoomStudentsQueryDto : PagedQueryDto
     {
+    }
+
+    /// <summary>Запрос на создание комнаты.</summary>
+    public class CreateRoomRequestDto
+    {
+        /// <summary>Номер комнаты. Уникален и задаётся вручную.</summary>
+        /// <example>104</example>
+        [Required(ErrorMessage = "Номер комнаты обязателен.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Номер комнаты должен быть положительным.")]
+        public int RoomNumberId { get; set; }
+
+        /// <summary>Вместимость комнаты (мест).</summary>
+        /// <example>3</example>
+        [Required(ErrorMessage = "Вместимость обязательна.")]
+        [Range(1, 100, ErrorMessage = "Вместимость должна быть от 1 до 100 мест.")]
+        public int Capacity { get; set; }
+    }
+
+    /// <summary>Запрос на изменение вместимости комнаты.</summary>
+    public class UpdateRoomRequestDto
+    {
+        /// <summary>Новая вместимость комнаты (мест).</summary>
+        /// <example>4</example>
+        [Required(ErrorMessage = "Вместимость обязательна.")]
+        [Range(1, 100, ErrorMessage = "Вместимость должна быть от 1 до 100 мест.")]
+        public int Capacity { get; set; }
     }
 }

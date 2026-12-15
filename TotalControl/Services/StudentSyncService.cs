@@ -152,7 +152,7 @@ namespace TotalControl.Services
                 : SyncStatus.SUCCESS;
 
             var summary =
-                $"Получено из внешней системы: {fetched.ReceivedCount}; страниц: {fetched.PagesLoaded}; " +
+                $"Получено из внешней системы: {fetched.ReceivedCount}; " +
                 $"добавлено: {imported}; обновлено: {updated}; пропущено: {fetched.SkippedCount}; ошибок: {errors}.";
 
             log.Details = Truncate(warnings.Count == 0
